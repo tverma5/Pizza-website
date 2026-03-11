@@ -3,346 +3,306 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Doughlicious Pizza</title>
-
+  <title>Portfolio Analysis Bot</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
   <style>
-    :root{
-      --bg: #faf8f6;
-      --card:#fff;
-      --accent:#b71c1c;
-      --muted:#6b6b6b;
-      --shadow: 0 6px 22px rgba(15,15,15,0.06);
-      --radius:16px;
-    }
-    *{box-sizing:border-box;font-family:'Poppins',system-ui;}
-    body{
-      margin:0;
-      min-height:100vh;
-      background: linear-gradient(180deg,var(--bg),#f3efee 70%);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:24px;
-      color:#333;
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #1e40af;
+      --success: #047857;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --muted: #64748b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
     }
 
-    .container{
-      width:100%;
-      max-width:980px;
-      background: var(--card) url('back.jpg') no-repeat center center;
-      background-size: cover;
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      padding:24px;
-      display:grid;
-      grid-template-columns: 1fr 360px;
-      gap:20px;
-      position: relative;
-      overflow: hidden;
-    }
-    /* Main overlay to brighten the background image */
-    .container::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: rgba(255, 255, 255, 0.4); /* Further reduced opacity for a brighter background */
-      border-radius:var(--radius);
-      z-index: 0;
-    }
-    .container > * {
-      position: relative;
-      z-index: 1;
+    * { box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef2ff, var(--bg));
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
 
-    @media (max-width:900px){ .container{grid-template-columns:1fr; padding:18px;} }
-
-    header{grid-column:1/-1; text-align: center; margin-bottom:16px;}
-    .logo{font-size:36px; display: block; margin-bottom: 8px;}
-    header h1{margin:0;font-weight:600;font-size:24px;color:var(--accent);}
-    header p{margin:0;font-size:14px;color:var(--muted);}
-
-    /* --- ENHANCEMENT: Increased Transparency --- */
-    .menu, .cart {
-      background: rgba(255, 255, 255, 0.75); /* Made cards more transparent */
-      backdrop-filter: blur(10px); /* Enhanced the blur effect */
-      -webkit-backdrop-filter: blur(10px); /* For Safari support */
-      border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle edge highlight */
-      padding:12px;
-      border-radius:10px;
-      display:flex;
-      flex-direction:column;
-      gap:12px;
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      gap: 18px;
     }
-    .cart {
-        position:sticky;
-        top:20px;
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
     }
-    /* --- End of Enhancement --- */
 
-    .menu-card{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);}
-    .menu-card img{width:120px;height:80px;object-fit:cover;border-radius:8px;}
-    .menu-info{flex:1;}
-    .menu-info h3{margin:0;font-size:16px;}
-    .price{font-weight:600;color:var(--accent);margin-top:6px;}
-    .toppings{padding-left:12px; display:grid; grid-template-columns:repeat(2,1fr); gap:6px; font-size:14px;}
-    .small{font-size:13px;color:var(--muted);}
+    header h1 { margin: 0; color: var(--accent); font-size: 28px; }
+    header p { margin: 8px 0 0; color: var(--muted); }
 
-    .cart h2{margin:0;font-size:18px;color:#222;}
-    .cart-list{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;}
-    .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px;border-radius:8px;background:#fbfbfb;border:1px solid rgba(0,0,0,0.03);}
-    .cart-item img{width:56px;height:40px;object-fit:cover;border-radius:6px;}
-    .cart-item .meta{font-size:13px;}
-    .qty-controls{display:flex;gap:6px;align-items:center;}
-    .btn{border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-family:'Poppins',sans-serif;}
-    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.08);}
-    .btn-danger{background:#ff4d4d;color:#fff;}
-    .btn-primary{background:var(--accent);color:#fff;}
-    .total-row{display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px dashed rgba(0,0,0,0.06);}
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
 
-    .pay-area{text-align:center;padding:10px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.03);}
-    .qr{display:inline-block;padding:10px;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.04);}
-    .muted{color:var(--muted);font-size:13px;}
-    footer{grid-column:1/-1;text-align:center;padding-top:10px;font-size:13px;color:var(--muted);}
-    .note{font-size:12px;color:var(--muted)}
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
 
-    .time-input-group { margin-top: 12px; }
-    .time-input-group label { font-size: 14px; font-weight: 600; margin-right: 8px; }
-    .time-input-group input { padding: 6px; border-radius: 6px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    button {
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #0f172a; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { color: #334155; background: #f8fafc; position: sticky; top: 0; }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font: inherit;
+    }
+
+    .small { color: var(--muted); font-size: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .buy { background: #dcfce7; color: var(--success); }
+    .hold { background: #fef3c7; color: var(--warn); }
+    .exit { background: #fee2e2; color: var(--danger); }
+
+    .analysis-list { display: grid; gap: 10px; margin-top: 12px; }
+
+    .analysis-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fcfdff;
+    }
+
+    .summary {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">🍕</div>
-      <h1>Doughlicious Pizza</h1>
-      <p>— Home made base —</p>
+  <main class="container">
+    <header class="card">
+      <h1>📊 Stock Portfolio Analysis Bot</h1>
+      <p>Enter each stock's core metrics and get a rule-based recommendation: <b>Invest More</b>, <b>Hold</b>, or <b>Exit</b>.</p>
     </header>
 
-    <section class="menu">
-      <h2 style="margin:0 0 8px;font-size:18px">Choose your pizza</h2>
-      <div class="menu-card">
-        <input type="radio" id="pizza-margherita" name="pizza" value="margherita" data-price="160" />
-        <img src="photo1.jpg" alt="Margherita pizza"/>
-        <div class="menu-info">
-          <h3>Margherita</h3>
-          <div class="price">₹160</div>
-          <div class="small">Classic cheese & tomato.</div>
-        </div>
-      </div>
+    <section class="grid">
+      <article class="card">
+        <h2 style="margin-top:0">Portfolio Input</h2>
+        <p class="small">Tip: Fill realistic values. This is educational, not financial advice.</p>
 
-      <div class="menu-card">
-        <input type="radio" id="pizza-toppings" name="pizza" value="withToppings" data-price="180" />
-        <img src="photo2.jpg" alt="Pizza with toppings"/>
-        <div class="menu-info">
-          <h3>Pizza with Toppings</h3>
-          <div class="price">₹180</div>
-          <div class="small">Choose toppings:</div>
-          <div id="toppingBlock" class="toppings">
-            <label><input type="checkbox" value="Onion" class="topping" disabled> Onion</label>
-            <label><input type="checkbox" value="Tomato" class="topping" disabled> Tomato</label>
-            <label><input type="checkbox" value="Paneer" class="topping" disabled> Paneer</label>
-            <label><input type="checkbox" value="Capsicum" class="topping" disabled> Capsicum</label>
-            <label><input type="checkbox" value="Corn" class="topping" disabled> Corn</label>
-          </div>
+        <div class="toolbar">
+          <button id="addRowBtn" class="btn-primary">+ Add Company</button>
+          <button id="analyzeBtn" class="btn-primary">Analyze Portfolio</button>
+          <button id="sampleBtn" class="btn-outline">Use Sample Data</button>
+          <button id="clearBtn" class="btn-outline">Clear All</button>
         </div>
-      </div>
 
-      <button id="addToCartBtn" class="btn btn-primary" style="margin-top: 16px; padding: 12px;">Add Selected Pizza to Cart</button>
+        <div style="overflow:auto; max-height:460px; margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:150px;">Company</th>
+                <th style="min-width:90px;">P/E</th>
+                <th style="min-width:120px;">Revenue Growth %</th>
+                <th style="min-width:100px;">Debt/Equity</th>
+                <th style="min-width:110px;">ROE %</th>
+                <th style="min-width:120px;">Your Allocation %</th>
+                <th style="min-width:90px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="portfolioBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2 style="margin-top:0">Analysis Report</h2>
+        <p class="small">Bot uses simple scoring rules combining valuation, growth, quality, and risk concentration.</p>
+
+        <div id="summaryBox" class="summary">No analysis yet. Add companies and click <b>Analyze Portfolio</b>.</div>
+        <div id="analysisList" class="analysis-list"></div>
+      </aside>
     </section>
-
-    <aside class="cart">
-      <h2>Order Summary</h2>
-      <div class="cart-list" id="cartList"></div>
-      <div class="total-row">
-        <div class="muted">Total</div>
-        <div style="font-size:18px;font-weight:700" id="totalPrice">₹0</div>
-      </div>
-
-      <div class="time-input-group">
-        <label for="pickup-time">Pickup Time:</label>
-        <input type="time" id="pickup-time" name="pickup-time">
-      </div>
-
-      <div style="display:flex;gap:10px;margin-top:12px">
-        <button id="whatsappBtn" class="btn btn-primary" style="flex:1">Order on WhatsApp</button>
-        <button id="clearCart" class="btn btn-outline">Clear</button>
-      </div>
-
-      <div class="pay-area">
-        <h3 style="margin:0 0 8px;font-size:16px">Pay Here</h3>
-        <div id="qrWrap" class="qr" style="display:none">
-          <img id="upiQr" src="QR.jpg" alt="UPI QR code" style="width:190px;height:190px;object-fit:contain" />
-          <div class="muted" style="margin-top:8px">Scan QR to pay</div>
-        </div>
-        
-        <button id="copyGpayBtn" class="btn btn-outline" style="margin-top:8px; width: 100%;">Copy GPay Number</button>
-
-        <div id="noQrNote" class="muted">Payment options appear when your cart total > ₹0.</div>
-      </div>
-      <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:6px">
-        UPI ID: <b>bhardwajtanu1989@okhdfcbank</b>
-      </div>
-    </aside>
-
-    <footer>
-      Contact: <b>+91 9910563777</b> | Pick from: <b>PC 406</b>
-    </footer>
-  </div>
+  </main>
 
   <script>
-    const pizzaData = {
-      margherita: {id:'margherita', name:'Margherita', price:160, image:'photo1.jpg'},
-      withToppings: {id:'withToppings', name:'Pizza with Toppings', price:180, image:'photo2.jpg'}
-    };
-    const upiId = 'bhardwajtanu1989@okhdfcbank';
-    const gpayNumber = '9910563777';
-    const waPhone = '919910563777';
-    let cart = [];
+    const portfolioBody = document.querySelector('#portfolioBody');
+    const analysisList = document.querySelector('#analysisList');
+    const summaryBox = document.querySelector('#summaryBox');
 
-    const el = (s)=>document.querySelector(s);
-    const els=(s)=>Array.from(document.querySelectorAll(s));
-    const formatINR=(n)=>'₹'+Number(n).toLocaleString('en-IN');
+    const defaults = [
+      { company: 'Alpha Tech', pe: 22, growth: 18, debt: 0.25, roe: 19, allocation: 20 },
+      { company: 'Stable Bank', pe: 14, growth: 9, debt: 1.2, roe: 14, allocation: 35 },
+      { company: 'Retail Nova', pe: 55, growth: 3, debt: 2.1, roe: 7, allocation: 18 }
+    ];
 
-    function renderCart(){
-      const cartList=el('#cartList');
-      cartList.innerHTML='';
-      if(cart.length===0){cartList.innerHTML='<div class="muted" style="text-align: center; padding: 10px;">Cart is empty.</div>';}
-      else{
-        cart.forEach((item,i)=>{
-          cartList.innerHTML+=`
-          <div class="cart-item">
-            <div style="display:flex; align-items:center; gap: 8px; flex-grow: 1;">
-              <img src="${item.image}" alt="${item.name}">
-              <div class="meta">
-                <div style="font-weight:600">${item.name}</div>
-                <div class="small">${item.toppings?.length? 'Toppings: '+item.toppings.join(', '):'No extra toppings'}</div>
-              </div>
-            </div>
-            <div class="qty-controls">
-              <button class="btn btn-outline" onclick="decItem(${i})">-</button>
-              <div>${item.qty}</div>
-              <button class="btn btn-outline" onclick="incItem(${i})">+</button>
-              <button class="btn btn-danger" style="margin-left: 5px;" onclick="delItem(${i})">X</button>
-            </div>
-          </div>`;
-        });
+    function rowTemplate(item = {}) {
+      return `
+        <tr>
+          <td><input type="text" class="company" value="${item.company || ''}" placeholder="Company name"></td>
+          <td><input type="number" class="pe" value="${item.pe ?? ''}" step="0.1" min="0"></td>
+          <td><input type="number" class="growth" value="${item.growth ?? ''}" step="0.1"></td>
+          <td><input type="number" class="debt" value="${item.debt ?? ''}" step="0.01" min="0"></td>
+          <td><input type="number" class="roe" value="${item.roe ?? ''}" step="0.1"></td>
+          <td><input type="number" class="allocation" value="${item.allocation ?? ''}" step="0.1" min="0"></td>
+          <td><button class="btn-outline remove-btn">Remove</button></td>
+        </tr>`;
+    }
+
+    function addRow(item = {}) {
+      portfolioBody.insertAdjacentHTML('beforeend', rowTemplate(item));
+    }
+
+    function parseRows() {
+      return [...portfolioBody.querySelectorAll('tr')].map((row) => ({
+        company: row.querySelector('.company').value.trim(),
+        pe: Number(row.querySelector('.pe').value),
+        growth: Number(row.querySelector('.growth').value),
+        debt: Number(row.querySelector('.debt').value),
+        roe: Number(row.querySelector('.roe').value),
+        allocation: Number(row.querySelector('.allocation').value)
+      })).filter(stock => stock.company);
+    }
+
+    function scoreStock(stock) {
+      let score = 0;
+      const reasons = [];
+
+      if (stock.pe <= 25) { score += 2; reasons.push('Reasonable valuation (P/E <= 25)'); }
+      else if (stock.pe <= 40) { score += 1; reasons.push('Slightly expensive valuation'); }
+      else { score -= 2; reasons.push('Expensive valuation (high P/E)'); }
+
+      if (stock.growth >= 12) { score += 2; reasons.push('Strong revenue growth'); }
+      else if (stock.growth >= 5) { score += 1; reasons.push('Moderate revenue growth'); }
+      else { score -= 1; reasons.push('Weak revenue growth'); }
+
+      if (stock.debt <= 0.6) { score += 2; reasons.push('Low leverage (healthy debt/equity)'); }
+      else if (stock.debt <= 1.5) { score += 0; reasons.push('Manageable leverage'); }
+      else { score -= 2; reasons.push('High leverage risk'); }
+
+      if (stock.roe >= 15) { score += 2; reasons.push('Good profitability (ROE >= 15%)'); }
+      else if (stock.roe >= 10) { score += 1; reasons.push('Average profitability'); }
+      else { score -= 1; reasons.push('Low profitability'); }
+
+      if (stock.allocation > 30) { score -= 1; reasons.push('High portfolio concentration'); }
+
+      let recommendation = 'Hold';
+      let badge = 'hold';
+
+      if (score >= 5) {
+        recommendation = 'Invest More';
+        badge = 'buy';
+      } else if (score <= 1) {
+        recommendation = 'Consider Exit';
+        badge = 'exit';
       }
-      updateTotal();
+
+      return { ...stock, score, recommendation, badge, reasons };
     }
 
-    function updateTotal(){
-      const total=cart.reduce((s,it)=>s+it.price*it.qty,0);
-      el('#totalPrice').textContent=formatINR(total);
-      
-      const paymentSectionVisible = total > 0;
-      el('#qrWrap').style.display = paymentSectionVisible ? "block" : "none";
-      el('#copyGpayBtn').style.display = paymentSectionVisible ? "block" : "none";
-      el('#noQrNote').style.display = paymentSectionVisible ? "none" : "block";
-    }
-
-    function addSelectedPizzaToCart(){
-      const selectedPizza = el('input[name="pizza"]:checked');
-      if (!selectedPizza) {
-        alert("Please select a pizza first!");
+    function analyzePortfolio() {
+      const rows = parseRows();
+      if (!rows.length) {
+        summaryBox.innerHTML = 'Please add at least one company before analysis.';
+        analysisList.innerHTML = '';
         return;
       }
-      
-      const val = selectedPizza.value;
-      const data = pizzaData[val];
-      if (!data) return;
 
-      let toppings = [];
-      if (val === 'withToppings') {
-        toppings = els('.topping:checked').map(c => c.value);
-        if (toppings.length === 0) {
-            alert("Please select at least one topping for this pizza.");
-            return;
-        }
+      const totalAllocation = rows.reduce((sum, s) => sum + (isNaN(s.allocation) ? 0 : s.allocation), 0);
+      const invalid = rows.some((s) => [s.pe, s.growth, s.debt, s.roe, s.allocation].some((v) => Number.isNaN(v)));
+
+      if (invalid) {
+        summaryBox.innerHTML = 'Some numeric values are missing/invalid. Please fill all metric fields.';
+        analysisList.innerHTML = '';
+        return;
       }
-      
-      const existing = cart.find(c => c.id === val && JSON.stringify(c.toppings) === JSON.stringify(toppings));
-      
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push({id:val, name:data.name, price:data.price, qty:1, toppings, image:data.image});
-      }
-      renderCart();
+
+      const results = rows.map(scoreStock);
+      const investCount = results.filter((r) => r.recommendation === 'Invest More').length;
+      const holdCount = results.filter((r) => r.recommendation === 'Hold').length;
+      const exitCount = results.filter((r) => r.recommendation === 'Consider Exit').length;
+
+      summaryBox.innerHTML = `
+        <b>Portfolio Snapshot</b><br>
+        Companies analyzed: <b>${results.length}</b><br>
+        Allocation entered: <b>${totalAllocation.toFixed(1)}%</b><br>
+        Invest More: <b>${investCount}</b> | Hold: <b>${holdCount}</b> | Consider Exit: <b>${exitCount}</b>
+      `;
+
+      analysisList.innerHTML = results.map((r) => `
+        <div class="analysis-item">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
+            <b>${r.company}</b>
+            <span class="badge ${r.badge}">${r.recommendation}</span>
+          </div>
+          <div class="small" style="margin-top:4px;">Score: ${r.score}</div>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            ${r.reasons.map(reason => `<li>${reason}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
     }
 
-    function incItem(i){cart[i].qty++;renderCart();}
-    function decItem(i){if(cart[i].qty > 1) {cart[i].qty--; renderCart();}}
-    function delItem(i){if(confirm('Remove this item from the cart?')) {cart.splice(i,1);renderCart();}}
+    document.querySelector('#addRowBtn').addEventListener('click', () => addRow());
+    document.querySelector('#analyzeBtn').addEventListener('click', analyzePortfolio);
 
-    function buildWhatsAppMessage(){
-      if(cart.length===0)return 'Hello, I would like to order.';
-      let lines=['Hi! I want to order:'];
-      cart.forEach(it=>{
-        const t=it.toppings?.length?` (Toppings: ${it.toppings.join(', ')})`:'';
-        lines.push(`- ${it.qty} x ${it.name}${t} — ${formatINR(it.price*it.qty)}`);
-      });
-      const total=cart.reduce((s,it)=>s+it.price*it.qty,0);
-      const pickupTime = el('#pickup-time').value;
-      
-      lines.push('',`Total: *${formatINR(total)}*`);
-
-      if (pickupTime) {
-        lines.push(`\nPickup Time: *${pickupTime}*`);
-      }
-      
-      lines.push('\nPickup Location: PC 406','Contact: +91 9910563777');
-      return lines.join('\n');
-    }
-
-    el('#addToCartBtn').onclick = addSelectedPizzaToCart;
-
-    el('#whatsappBtn').onclick=()=>{
-      if(cart.length===0){alert('Your cart is empty.');return;}
-      const pickupTime = el('#pickup-time').value;
-
-      if (!pickupTime) {
-          alert("Please select a suitable pickup time before placing the order.");
-          return;
-      }
-
-      const msg=buildWhatsAppMessage();
-      if(confirm(msg+'\n\nIs this order correct? Send on WhatsApp?')){
-        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`,'_blank');
-      }
-    };
-    
-    el('#clearCart').onclick=()=>{
-      if(cart.length > 0 && confirm('Are you sure you want to clear the entire cart?')){
-        cart=[];
-        els('input[name="pizza"]').forEach(r=>r.checked=false);
-        els('.topping').forEach(c=>c.checked=false);
-        els('.topping').forEach(c => c.disabled = true);
-        renderCart();
-      }
-    };
-    
-    els('input[name="pizza"]').forEach(radio => {
-        radio.addEventListener('change', () => {
-            const toppingsEnabled = el('#pizza-toppings').checked;
-            els('.topping').forEach(checkbox => {
-                checkbox.disabled = !toppingsEnabled;
-                if (!toppingsEnabled) checkbox.checked = false;
-            });
-        });
+    document.querySelector('#sampleBtn').addEventListener('click', () => {
+      portfolioBody.innerHTML = '';
+      defaults.forEach(addRow);
+      analyzePortfolio();
     });
 
-    el('#copyGpayBtn').onclick = () => {
-        navigator.clipboard.writeText(gpayNumber).then(() => {
-            alert('GPay number (9910563777) copied to clipboard!');
-        }, () => {
-            alert('Failed to copy number. Please copy it manually: 9910563777');
-        });
-    };
+    document.querySelector('#clearBtn').addEventListener('click', () => {
+      portfolioBody.innerHTML = '';
+      analysisList.innerHTML = '';
+      summaryBox.innerHTML = 'No analysis yet. Add companies and click <b>Analyze Portfolio</b>.';
+      addRow();
+    });
 
-    renderCart();
-    updateTotal();
+    portfolioBody.addEventListener('click', (event) => {
+      if (event.target.classList.contains('remove-btn')) {
+        event.target.closest('tr').remove();
+      }
+    });
+
+    addRow();
   </script>
 </body>
 </html>
